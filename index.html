@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y-ECON | 2030 청년 경제 뉴스</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Google Fonts - Pretendard (또는 다른 깔끔한 폰트) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@1.3.9/dist/web/static/pretendard.min.css" />
+
+    <style>
+        /* Custom Properties (변수) */
+        :root {
+            --primary-color: #3b82f6; /* 차분한 파란색 */
+            --text-color: #333;
+            --light-text-color: #666;
+            --border-color: #e0e0e0;
+            --background-light: #f9f9f9;
+            --white: #fff;
+            --font-pretendard: "Pretendard", sans-serif;
+        }
+
+        /* Reset & Basic Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-pretendard);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--white);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .logo a {
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            color: var(--light-text-color);
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav a:hover {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 5px 15px;
+            background-color: var(--background-light);
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 15px;
+            width: 150px;
+        }
+
+        .search-bar button {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>') no-repeat center center;
+            background-size: 18px;
+            border: none;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            opacity: 1;
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            background-color: var(--background-light);
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .slider-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            opacity: 0; /* Default hidden */
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .slider-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slider-content {
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .slider-content .category-tag {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .slider-content h2 {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            color: var(--text-color);
+        }
+
+        .slider-content p {
+            font-size: 18px;
+            color: var(--light-text-color);
+            margin-bottom: 25px;
+        }
+
+        .read-more {
+            display: inline-block;
+            font-weight: 600;
+            font-size: 17px;
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .read-more:hover {
+            text-decoration: none;
+            transform: translateX(5px);
+        }
+
+        .slider-image {
+            width: 500px;
+            height: 300px;
+            background-color: #e0e0e0; /* Placeholder color */
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            color: var(--light-text-color);
+        }
+
+        /* Latest News */
+        .latest-news {
+            padding: 60px 0;
+        }
+
+        .latest-news h2, .hot-keywords h2 {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--white);
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .news-thumbnail {
+            width: 100%;
+            height: 180px;
+            background-color: #f0f0f0; /* Placeholder color */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            color: var(--light-text-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .news-info {
+            padding: 20px;
+        }
+
+        .news-info .category-tag {
+            display: inline-block;
+            background-color: #e6f0ff; /* light primary */
+            color: var(--primary-color);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .news-info h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            line-height: 1.4;
+        }
+
+        .news-info time {
+            font-size: 13px;
+            color: var(--light-text-color);
+        }
+
+        .view-all {
+            display: block;
+            width: fit-content;
+            margin: 40px auto 0;
+            padding: 12px 25px;
+            border: 1px solid var(--primary-color);
+            border-radius: 25px;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .view-all:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        /* Hot Keywords */
+        .hot-keywords {
+            background-color: var(--background-light);
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .keywords-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .keyword-item {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 15px;
+            color: var(--light-text-color);
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .keyword-item:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--text-color);
+            color: var(--background-light);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .footer .footer-links a {
+            color: var(--background-light);
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer .social-media {
+            margin-top: 20px;
+            /* 실제 아이콘 이미지를 사용하거나, SVG로 대체 */
+        }
+
+        .footer .social-media a {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: #555; /* Placeholder for social icon background */
+            margin: 0 8px;
+            border-radius: 50%;
+            /* 실제 아이콘 이미지 또는 SVG 배경으로 대체 */
+        }
+
+        .footer p {
+            margin-top: 25px;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .nav ul {
+                gap: 15px;
+                justify-content: center;
+                width: 100%;
+            }
+            .search-bar {
+                width: 100%;
+                justify-content: center;
+            }
+            .search-bar input {
+                width: calc(100% - 40px);
+            }
+
+            .hero-slider {
+                padding: 40px 0;
+            }
+
+            .slider-item {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .slider-content {
+                text-align: center;
+                max-width: 100%;
+            }
+
+            .slider-content h2 {
+                font-size: 28px;
+            }
+
+            .slider-content p {
+                font-size: 16px;
+            }
+
+            .slider-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .latest-news h2, .hot-keywords h2 {
+                font-size: 26px;
+                margin-bottom: 30px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hot-keywords .keywords-list {
+                gap: 10px;
+            }
+
+            .footer .footer-links {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo"><a href="#">Y-ECON</a></h1>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#">홈</a></li>
+                    <li><a href="#">뉴스</a></li>
+                    <li><a href="#">트렌드 분석</a></li>
+                    <li><a href="#">용어 사전</a></li>
+                    <li><a href="#">마이페이지</a></li>
+                </ul>
+            </nav>
+            <div class="search-bar">
+                <input type="text" placeholder="검색어를 입력하세요">
+                <button type="button" aria-label="검색"></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-slider">
+            <div class="container">
+                <div class="slider-item active">
+                    <div class="slider-content">
+                        <span class="category-tag">거시경제</span>
+                        <h2>글로벌 경제 둔화 속, 국내 산업 지표는?</h2>
+                        <p>최근 발표된 글로벌 경제 지표와 함께 국내 주요 산업의 동향을 심층 분석합니다.</p>
+                        <a href="#" class="read-more">자세히 보기 &rarr;</a>
+                    </div>
+                    <div class="slider-image">
+                        <!-- 이미지 설명: 깔끔한 라인 아트 스타일의 경제 그래프와 세계 지도 -->
+                        
+                    </div>
+                </div>
+                <!-- 추가 슬라이더 아이템 (JavaScript로 동적 제어) -->
+                <div class="slider-item">
+                    <div class="slider-content">
+                        <span class="category-tag">주식 시장</span>
+                        <h2>AI 기술 발전, 미래 산업 지형을 바꾸다</h2>
+                        <p>인공지능 기술의 급부상이 가져올 산업 전반의 변화와 투자 기회를 분석합니다.</p>
+                        <a href="#" class="read-more">자세히 보기 &rarr;</a>
+                    </div>
+                    <div class="slider-image">
+                         <!-- 이미지 설명: 미래지향적인 AI 칩과 데이터 흐름을 표현하는 일러스트 -->
+                        
+                    </div>
+                </div>
+                 <div class="slider-item">
+                    <div class="slider-content">
+                        <span class="category-tag">부동산</span>
+                        <h2>초고령사회 진입, 주택 시장에 미칠 영향은?</h2>
+                        <p>인구 구조 변화가 향후 주택 수요와 공급, 그리고 가격에 미칠 장기적 영향을 전망합니다.</p>
+                        <a href="#" class="read-more">자세히 보기 &rarr;</a>
+                    </div>
+                    <div class="slider-image">
+                         <!-- 이미지 설명: 노인 인구 증가와 관련된 주택 시장 그래프 일러스트 -->
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="latest-news">
+            <div class="container">
+                <h2>최신 뉴스</h2>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <div class="news-thumbnail">
+                            <!-- 이미지 설명: 주식 차트 아이콘 -->
+                            
+                        </div>
+                        <div class="news-info">
+                            <span class="category-tag">주식</span>
+                            <h3>코스피, 반도체 훈풍에 상승 마감...외국인 매수세 지속</h3>
+                            <time datetime="2023-10-27T14:30">1시간 전</time>
+                        </div>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-thumbnail">
+                            <!-- 이미지 설명: 집 아이콘 -->
+                            
+                        </div>
+                        <div class="news-info">
+                            <span class="category-tag">부동산</span>
+                            <h3>서울 아파트 매매가, 3주 연속 상승세 기록</h3>
+                            <time datetime="2023-10-27T10:00">4시간 전</time>
+                        </div>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-thumbnail">
+                            <!-- 이미지 설명: 비트코인 아이콘 -->
+                            
+                        </div>
+                        <div class="news-info">
+                            <span class="category-tag">가상자산</span>
+                            <h3>비트코인, 기관 투자 유입 기대감에 랠리 지속</h3>
+                            <time datetime="2023-10-26T18:00">어제</time>
+                        </div>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-thumbnail">
+                            <!-- 이미지 설명: 달러 지폐 아이콘 -->
+                            
+                        </div>
+                        <div class="news-info">
+                            <span class="category-tag">환율</span>
+                            <h3>원/달러 환율, 미 금리 인상 기대감에 소폭 상승</h3>
+                            <time datetime="2023-10-26T15:00">어제</time>
+                        </div>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-thumbnail">
+                            <!-- 이미지 설명: 경제 성장 그래프 아이콘 -->
+                            
+                        </div>
+                        <div class="news-info">
+                            <span class="category-tag">거시경제</span>
+                            <h3>정부, 내년 경제 성장률 2.2% 전망...민간 소비 회복 기대</h3>
+                            <time datetime="2023-10-25T11:00">2일 전</time>
+                        </div>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-thumbnail">
+                            <!-- 이미지 설명: 공장 또는 산업 아이콘 -->
+                            
+                        </div>
+                        <div class="news-info">
+                            <span class="category-tag">산업</span>
+                            <h3>친환경 에너지 전환 가속화, 관련 기업 투자 확대</h3>
+                            <time datetime="2023-10-25T09:00">2일 전</time>
+                        </div>
+                    </article>
+                </div>
+                <a href="#" class="view-all">더 많은 뉴스 보기 &rarr;</a>
+            </div>
+        </section>
+
+        <section class="hot-keywords">
+            <div class="container">
+                <h2>오늘의 핫 키워드</h2>
+                <div class="keywords-list">
+                    <a href="#" class="keyword-item">#인플레이션</a>
+                    <a href="#" class="keyword-item">#금리인상</a>
+                    <a href="#" class="keyword-item">#환율전망</a>
+                    <a href="#" class="keyword-item">#테슬라</a>
+                    <a href="#" class="keyword-item">#부동산정책</a>
+                    <a href="#" class="keyword-item">#ESG투자</a>
+                    <a href="#" class="keyword-item">#배터리산업</a>
+                    <a href="#" class="keyword-item">#GDP성장률</a>
+                    <a href="#" class="keyword-item">#디지털화폐</a>
+                    <a href="#" class="keyword-item">#청년창업</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">회사 소개</a>
+                <a href="#">이용 약관</a>
+                <a href="#">개인정보처리방침</a>
+                <a href="#">문의하기</a>
+            </div>
+            <div class="social-media">
+                <!-- 소셜 미디어 아이콘들 (현재는 플레이스홀더) -->
+                <a href="#" aria-label="페이스북">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f9f9f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+                <a href="#" aria-label="인스타그램">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f9f9f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="#" aria-label="트위터">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f9f9f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                </a>
+            </div>
+            <p>&copy; 2023 Y-ECON. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sliderItems = document.querySelectorAll('.hero-slider .slider-item');
+            let currentIndex = 0;
+
+            function showSlide(index) {
+                sliderItems.forEach((item, i) => {
+                    if (i === index) {
+                        item.classList.add('active');
+                    } else {
+                        item.classList.remove('active');
+                    }
+                });
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % sliderItems.length;
+                showSlide(currentIndex);
+            }
+
+            // 초기 슬라이드 표시
+            if (sliderItems.length > 0) {
+                showSlide(currentIndex);
+                // 5초마다 슬라이드 변경 (원하는 시간으로 조절)
+                setInterval(nextSlide, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
